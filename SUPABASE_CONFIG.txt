@@ -1,0 +1,65 @@
+// ============================================
+// SUPABASE CONFIGURATION
+// ============================================
+// Copy this file to setup your Supabase credentials
+// Location: lib/main.dart
+// ============================================
+
+// STEP 1: Get your Supabase credentials
+// Go to: https://supabase.com/dashboard/project/YOUR_PROJECT/settings/api
+
+// STEP 2: Replace these values in lib/main.dart:
+
+await Supabase.initialize(
+  url: 'YOUR_SUPABASE_URL',           // Replace this
+  anonKey: 'YOUR_SUPABASE_PUBLISHABLE_KEY',  // Replace this
+);
+
+// ============================================
+// Example (DO NOT USE THESE - they're examples):
+// ============================================
+// url: 'https://xyzcompany.supabase.co',
+// anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+
+// ============================================
+// WHERE TO FIND YOUR CREDENTIALS
+// ============================================
+
+// 1. PROJECT URL:
+//    Dashboard > Settings > API > Project URL
+//    Format: https://[your-project-ref].supabase.co
+
+// 2. ANON KEY (Publishable Key):
+//    Dashboard > Settings > API > Project API keys
+//    Copy the "anon" "public" key
+//    OR
+//    Copy the new "Publishable key" (starts with sb_publishable_)
+
+// ============================================
+// REDIRECT URL FOR DEEP LINKS
+// ============================================
+// Add this to your Supabase Dashboard:
+// Dashboard > Authentication > URL Configuration > Redirect URLs
+// 
+// Add: io.supabase.flutterquickstart://login-callback/
+
+// ============================================
+// SECURITY NOTES
+// ============================================
+// ✅ The anon key is safe to expose in client apps
+// ✅ Row Level Security (RLS) protects your data
+// ❌ NEVER expose your service_role key in client apps
+// ✅ Always use environment variables in production
+
+// ============================================
+// ENVIRONMENT VARIABLES (Production Setup)
+// ============================================
+// For production, use environment variables:
+
+// Create a .env file (add to .gitignore):
+// SUPABASE_URL=https://your-project.supabase.co
+// SUPABASE_ANON_KEY=your_anon_key_here
+
+// Then use a package like flutter_dotenv:
+// final supabaseUrl = dotenv.env['SUPABASE_URL'] ?? '';
+// final supabaseKey = dotenv.env['SUPABASE_ANON_KEY'] ?? '';
